@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Travel Assistant — Voyara</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/chatbot.css" />
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">Voya<span>ra</span></a>
+  <ul class="nav-links">
+    <li><a href="hotels.html">Hotels</a></li>
+    <li><a href="index.html#packages">Packages</a></li>
+    <li><a href="chatbot.html" style="color:var(--gold)">AI Assistant</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="login.html" class="btn-ghost">Log in</a>
+    <a href="signup.html" class="btn-gold">Sign up</a>
+  </div>
+</nav>
+
+<div class="chatbot-page">
+  <div class="chat-sidebar">
+    <h3>AI Travel Assistant</h3>
+    <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:1.5rem;line-height:1.5;">Ask me anything about destinations, hotels, budgets, visas, or itineraries.</p>
+    <div class="quick-prompts">
+      <p style="font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.8rem;">Quick Prompts</p>
+      <button class="quick-btn" onclick="quickPrompt(this.textContent)">Best beaches in Asia under $1000</button>
+      <button class="quick-btn" onclick="quickPrompt(this.textContent)">Plan a 7-day Europe trip</button>
+      <button class="quick-btn" onclick="quickPrompt(this.textContent)">Visa requirements for India</button>
+      <button class="quick-btn" onclick="quickPrompt(this.textContent)">Budget travel tips for Japan</button>
+      <button class="quick-btn" onclick="quickPrompt(this.textContent)">Best time to visit Maldives</button>
+      <button class="quick-btn" onclick="quickPrompt(this.textContent)">Honeymoon destinations 2025</button>
+    </div>
+  </div>
+
+  <div class="chat-main">
+    <div class="chat-header">
+      <div class="chat-avatar">🤖</div>
+      <div>
+        <strong>Voyara AI</strong>
+        <div style="font-size:0.8rem;color:var(--success);">● Online</div>
+      </div>
+      <button class="btn-ghost" style="margin-left:auto;" onclick="clearChat()">Clear</button>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg ai">
+        <div class="msg-bubble">
+          👋 Hi! I'm your Voyara AI travel assistant. I can help you with:<br><br>
+          ✈️ Destination recommendations<br>
+          🏨 Hotel suggestions & booking tips<br>
+          🗺️ Custom itinerary planning<br>
+          💰 Budget & travel cost estimates<br>
+          📋 Visa & travel requirements<br><br>
+          Where would you like to go? 🌍
+        </div>
+        <div class="msg-time">Just now</div>
+      </div>
+    </div>
+
+    <div class="chat-input-area">
+      <div class="chat-input-row">
+        <textarea id="userInput" placeholder="Ask about destinations, hotels, itineraries…" rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+      </div>
+      <p style="font-size:0.72rem;color:var(--text-muted);text-align:center;margin-top:0.5rem;">Powered by Claude AI · Responses may vary</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="js/chatbot.js"></script>
+</body>
+</html>

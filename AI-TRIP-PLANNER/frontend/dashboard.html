@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Voyara</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">Voya<span>ra</span></a>
+  <ul class="nav-links">
+    <li><a href="hotels.html">Hotels</a></li>
+    <li><a href="chatbot.html">AI Assistant</a></li>
+  </ul>
+  <div class="nav-cta">
+    <span id="navGreet" style="color:var(--text-muted);font-size:0.9rem;"></span>
+    <button class="btn-ghost" onclick="logout()">Log out</button>
+  </div>
+</nav>
+
+<div class="dashboard-layout">
+  <!-- Sidebar -->
+  <aside class="dash-sidebar">
+    <div class="user-card">
+      <div class="user-avatar" id="userAvatar">U</div>
+      <div>
+        <div id="userName" style="font-weight:500;"></div>
+        <div id="userEmail" style="font-size:0.8rem;color:var(--text-muted);"></div>
+      </div>
+    </div>
+    <nav class="dash-nav">
+      <a href="#" class="dash-link active" data-tab="overview">📊 Overview</a>
+      <a href="#" class="dash-link" data-tab="bookings">🏨 My Bookings</a>
+      <a href="#" class="dash-link" data-tab="wishlist">❤️ Wishlist</a>
+      <a href="#" class="dash-link" data-tab="profile">👤 Profile</a>
+    </nav>
+  </aside>
+
+  <!-- Content -->
+  <main class="dash-main">
+    <!-- Overview -->
+    <div id="tab-overview" class="dash-tab">
+      <h1>Welcome back, <em id="firstName"></em> 👋</h1>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🏨</div>
+          <div><div class="stat-num" id="statBookings">0</div><div class="stat-label">Bookings</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🌍</div>
+          <div><div class="stat-num">0</div><div class="stat-label">Countries</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💰</div>
+          <div><div class="stat-num" id="statSpent">$0</div><div class="stat-label">Total Spent</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⭐</div>
+          <div><div class="stat-num">Gold</div><div class="stat-label">Membership</div></div>
+        </div>
+      </div>
+      <div style="margin-top:2rem;">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;margin-bottom:1rem;">Quick Actions</h3>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="hotels.html" class="btn-gold">🔍 Find Hotels</a>
+          <a href="chatbot.html" class="btn-outline">🤖 AI Planner</a>
+          <a href="index.html#packages" class="btn-outline">✈️ Packages</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bookings -->
+    <div id="tab-bookings" class="dash-tab" style="display:none;">
+      <h1>My <em>Bookings</em></h1>
+      <div id="bookingsList">
+        <div class="empty-state">
+          <div style="font-size:3rem;">🏨</div>
+          <h3>No bookings yet</h3>
+          <p>Start exploring and book your first hotel!</p>
+          <a href="hotels.html" class="btn-gold" style="margin-top:1rem;display:inline-block;">Find Hotels</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wishlist -->
+    <div id="tab-wishlist" class="dash-tab" style="display:none;">
+      <h1>My <em>Wishlist</em></h1>
+      <div class="empty-state">
+        <div style="font-size:3rem;">❤️</div>
+        <h3>Your wishlist is empty</h3>
+        <p>Save hotels you love to plan your future trips.</p>
+        <a href="hotels.html" class="btn-gold" style="margin-top:1rem;display:inline-block;">Browse Hotels</a>
+      </div>
+    </div>
+
+    <!-- Profile -->
+    <div id="tab-profile" class="dash-tab" style="display:none;">
+      <h1>My <em>Profile</em></h1>
+      <div style="max-width:500px;background:var(--dark-card);border:1px solid var(--dark-border);border-radius:var(--radius);padding:2rem;margin-top:1rem;">
+        <div class="form-group"><label>Full Name</label><input type="text" id="profileName" /></div>
+        <div class="form-group"><label>Email</label><input type="email" id="profileEmail" /></div>
+        <div class="form-group"><label>Phone</label><input type="tel" id="profilePhone" placeholder="+91 XXXXX XXXXX" /></div>
+        <div class="form-group"><label>New Password</label><input type="password" placeholder="Leave blank to keep current" /></div>
+        <button class="btn-gold" onclick="saveProfile()">Save Changes</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<a href="chatbot.html" class="chatbot-fab">🤖</a>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>

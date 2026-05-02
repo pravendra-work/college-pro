@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotels — Voyara</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">Voya<span>ra</span></a>
+  <ul class="nav-links">
+    <li><a href="hotels.html" style="color:var(--gold)">Hotels</a></li>
+    <li><a href="index.html#packages">Packages</a></li>
+    <li><a href="chatbot.html">AI Assistant</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="login.html" class="btn-ghost">Log in</a>
+    <a href="signup.html" class="btn-gold">Sign up</a>
+  </div>
+</nav>
+
+<div style="padding:7rem 5% 2rem;">
+  <div class="section-header" style="text-align:left;margin-bottom:2rem;">
+    <div class="section-tag">🏨 Explore</div>
+    <h2>Find Your <em>Perfect</em> Stay</h2>
+  </div>
+
+  <!-- Filters -->
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2rem;">
+    <input id="searchQ" type="text" placeholder="Search destination…" style="flex:1;min-width:200px;padding:0.75rem 1rem;background:var(--dark-card);border:1px solid var(--dark-border);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;" oninput="filterHotels()" />
+    <select id="filterStars" onchange="filterHotels()" style="padding:0.75rem 1rem;background:var(--dark-card);border:1px solid var(--dark-border);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;">
+      <option value="">All Stars</option>
+      <option value="5">5 Star</option>
+      <option value="4">4 Star</option>
+      <option value="3">3 Star</option>
+    </select>
+    <select id="filterPrice" onchange="filterHotels()" style="padding:0.75rem 1rem;background:var(--dark-card);border:1px solid var(--dark-border);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;">
+      <option value="">Any Price</option>
+      <option value="0-2000">Under 2000</option>
+      <option value="2000-4000">2000–4000</option>
+      <option value="4000-99999">4000+</option>
+    </select>
+  </div>
+
+  <div class="hotels-grid" id="hotelsGrid"></div>
+  <p id="noResult" style="color:var(--text-muted);text-align:center;display:none;margin-top:2rem;">No hotels found. Try adjusting your filters.</p>
+</div>
+
+<a href="chatbot.html" class="chatbot-fab">🤖</a>
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+<script>
+function filterHotels() {
+  const q      = document.getElementById('searchQ').value.toLowerCase();
+  const stars  = document.getElementById('filterStars').value;
+  const price  = document.getElementById('filterPrice').value;
+
+  let data = window.HOTELS.filter(h => {
+    const matchQ     = !q || h.name.toLowerCase().includes(q) || h.city.toLowerCase().includes(q);
+    const matchStars = !stars || h.stars == stars;
+    let matchPrice   = true;
+    if (price) {
+      const [min,max] = price.split('-').map(Number);
+      matchPrice = h.price >= min && h.price <= max;
+    }
+    return matchQ && matchStars && matchPrice;
+  });
+
+  renderHotels(data);
+  document.getElementById('noResult').style.display = data.length ? 'none' : 'block';
+}
+
+// Pre-fill search from URL
+window.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(location.search);
+  const q = params.get('q');
+  if (q) { document.getElementById('searchQ').value = q; filterHotels(); }
+});
+</script>
+</body>
+</html>

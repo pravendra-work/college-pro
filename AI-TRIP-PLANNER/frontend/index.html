@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voyara — AI Travel Planner</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">Voya<span>ra</span></a>
+  <ul class="nav-links">
+    <li><a href="hotels.html">Hotels</a></li>
+    <li><a href="index.html#packages">Packages</a></li>
+    <li><a href="chatbot.html">AI Assistant</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="login.html" class="btn-ghost">Log in</a>
+    <a href="signup.html" class="btn-gold">Sign up</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">✦ Powered by AI &nbsp;·&nbsp; Smart Travel Planning</div>
+  <h1>Travel <em>Smarter,</em><br>Live Richer</h1>
+  <p>Discover handpicked hotels, curated packages, and a personal AI travel assistant that plans every detail — so you just show up.</p>
+  <div class="hero-actions">
+    <a href="hotels.html" class="btn-primary">🔍 Search Hotels</a>
+    <a href="chatbot.html" class="btn-outline">✨ Try AI Planner</a>
+  </div>
+  <div class="hero-scroll">SCROLL</div>
+</section>
+
+<!-- SEARCH -->
+<div class="search-section">
+  <div class="search-card animate-in">
+    <h3>✈ Quick Hotel Search</h3>
+    <div class="search-row">
+      <div class="form-group">
+        <label>Destination</label>
+        <input type="text" id="dest" placeholder="City, country or landmark…" />
+      </div>
+      <div class="form-group">
+        <label>Check-in</label>
+        <input type="date" id="checkin" />
+      </div>
+      <div class="form-group">
+        <label>Check-out</label>
+        <input type="date" id="checkout" />
+      </div>
+      <button class="btn-gold" onclick="searchHotels()" style="padding:0.75rem 1.5rem;font-size:1rem;">Search</button>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURED HOTELS -->
+<section id="hotels">
+  <div class="section-header animate-in">
+    <div class="section-tag">★ Top Picks</div>
+    <h2>Featured <em>Hotels</em></h2>
+    <p>Handpicked stays for every kind of traveller — luxury, boutique, or budget.</p>
+  </div>
+  <div class="hotels-grid" id="hotelsGrid">
+    <!-- Injected by JS -->
+  </div>
+  <div style="text-align:center;margin-top:2.5rem;">
+    <a href="hotels.html" class="btn-outline">View All Hotels →</a>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages" style="background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(201,169,110,0.06) 0%, transparent 70%);">
+  <div class="section-header animate-in">
+    <div class="section-tag">✦ Exclusive</div>
+    <h2>Travel <em>Packages</em></h2>
+    <p>Complete experiences — flights, hotels, activities — bundled for unforgettable journeys.</p>
+  </div>
+  <div class="packages-grid" id="pkgsGrid">
+    <!-- Injected by JS -->
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="about">
+  <div class="section-header animate-in">
+    <div class="section-tag">Why Voyara</div>
+    <h2>Built for the <em>Modern</em> Traveller</h2>
+  </div>
+  <div class="features-grid">
+    <div class="feature animate-in">
+      <div class="feature-icon">🤖</div>
+      <h3>AI Travel Assistant</h3>
+      <p>Get personalised itineraries, local tips, and instant answers — 24/7.</p>
+    </div>
+    <div class="feature animate-in">
+      <div class="feature-icon">🏨</div>
+      <h3>10,000+ Hotels</h3>
+      <p>Verified listings across 120 countries with real guest reviews.</p>
+    </div>
+    <div class="feature animate-in">
+      <div class="feature-icon">💳</div>
+      <h3>Secure Booking</h3>
+      <p>End-to-end encrypted payments with instant confirmation.</p>
+    </div>
+    <div class="feature animate-in">
+      <div class="feature-icon">🗺️</div>
+      <h3>Smart Itineraries</h3>
+      <p>AI-crafted day-by-day plans tailored to your interests and budget.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">Voya<span>ra</span></a>
+      <p>AI-powered travel planning for the modern explorer. Your next adventure starts here.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="hotels.html">Hotels</a></li>
+        <li><a href="index.html#packages">Packages</a></li>
+        <li><a href="chatbot.html">AI Planner</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Account</h4>
+      <ul>
+        <li><a href="login.html">Log in</a></li>
+        <li><a href="signup.html">Sign up</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Voyara. All rights reserved.</p>
+    <p style="color:var(--text-muted);font-size:0.85rem;">Made with ♥ for college project</p>
+  </div>
+</footer>
+
+<!-- CHATBOT FAB -->
+<a href="chatbot.html" class="chatbot-fab" title="AI Travel Assistant">🤖</a>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
